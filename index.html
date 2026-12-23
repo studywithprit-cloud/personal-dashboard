@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1 class="title">Command Center</h1>
+        <div class="cards-grid">
+            <div class="card coding" onclick="launch('coding')">
+                <div class="icon">💻</div>
+                <h2>Coding</h2>
+                <p>Cursor, VS Code, Terminal</p>
+                <span class="key-hint">Press 1</span>
+            </div>
+            <div class="card social" onclick="launch('social')">
+                <div class="icon">📱</div>
+                <h2>Social / Work</h2>
+                <p>WhatsApp, Explorer</p>
+                <span class="key-hint">Press 2</span>
+            </div>
+            <div class="card gaming" onclick="launch('gaming')">
+                <div class="icon">🎮</div>
+                <h2>Gaming</h2>
+                <p>Steam, Roblox, Epic</p>
+                <span class="key-hint">Press 3</span>
+            </div>
+            <div class="card neutral" onclick="launch('neutral')">
+                <div class="icon">⚪</div>
+                <h2>Neutral</h2>
+                <p>No action</p>
+                <span class="key-hint">Press 4</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { ipcRenderer } = require('electron');
+
+        function launch(mode) {
+            ipcRenderer.send('launch-mode', mode);
+        }
+
+        // Keyboard shortcuts when window is open
+        window.addEventListener('keydown', (e) => {
+            if (e.key === '1') launch('coding');
+            if (e.key === '2') launch('social');
+            if (e.key === '3') launch('gaming');
+            if (e.key === '4') launch('neutral');
+            if (e.key === 'Escape') launch('neutral');
+        });
+    </script>
+</body>
+</html>
