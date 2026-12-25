@@ -138,3 +138,12 @@ body {
 .neutral:hover .icon {
     filter: drop-shadow(0 0 10px var(--neutral-glow));
 }
+
+body {background:#111827;overflow:auto;height:auto;min-height:100vh;}
+.dashboard-container {box-sizing:border-box;margin:16px auto;}
+.card:focus-visible {outline:3px solid #81e9fc;}
+@media(max-width:600px){
+  .dashboard-container {padding:16px;}
+  .cards-grid {grid-template-columns:1fr;}
+  .card {padding:12px;}
+}

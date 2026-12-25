@@ -1,26 +1,9 @@
-# Desktop Command Center
+# Command Center
 
-Launch local applications and open desktop destinations from a single Electron window.
+Preview four keyboard shortcuts in a browser by opening index.html. Preview mode never starts desktop apps. Press 1–3 to select a group, or 4 to minimize in Electron.
 
-**Electron · JavaScript · Windows**
+## Windows desktop mode
 
-## How it works
+Review modes.js before using npm ci and npm start. The fixed groups request all listed programs in one click. Executables must be on PATH and app protocols must be registered. Ctrl+Shift+Space restores the window when the shortcut is available. Closing quits the app.
 
-The main process creates the dashboard, registers shortcuts and handles commands through Electron IPC. Some commands use Windows application names or URI handlers.
-
-## Run locally
-
-Review the commands in `main.js` before opening the application. Use a Windows environment with Node.js and npm.
-
-```powershell
-npm ci
-npm start
-```
-
-## What to check
-
-Verify the launch targets against programs installed on your machine. Test one harmless shortcut and check that it opens the expected application.
-
-## Scope and limitations
-
-The launcher can start local processes. Keep IPC handlers restricted to explicitly supported actions and remove machine-specific destinations before sharing.
+Run node --test modes.test.js to check rejection of unknown groups and partial failures without starting programs. The isolated renderer uses a single preload method. Review the existing Electron version and test program registration on Windows before distribution.
